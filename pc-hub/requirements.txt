@@ -1,0 +1,12 @@
+fastapi==0.115.14
+uvicorn[standard]
+websockets
+zeroconf
+pyyaml
+pillow
+qrcode
+httpx==0.28.1
+pytest
+python-multipart
+psutil
+anyio==4.9.0

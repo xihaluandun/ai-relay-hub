@@ -1,0 +1,27 @@
+port: 8765
+host: 0.0.0.0
+mdns: true
+interface: null
+allowed_roots: []
+blocked_patterns: []
+upload_max_age_hours: 24
+ollama_url: http://127.0.0.1:11434
+ollama_model: llama3.2
+ollama_enabled: true
+merge_chatgpt_codex: true
+max_upload_mb: 50
+hook_approval_timeout_seconds: 120
+
+desktop_adapters:
+  enabled: false
+  applications:
+    - {label: WorkBuddy, process_name: WorkBuddy.exe}
+    - {label: Cherry Studio, process_name: Cherry Studio.exe}
+    - {label: Claude, process_name: Claude.exe}
+    - {label: Antigravity, process_name: Antigravity.exe}
+  allow_window_focus: false
+  notifications_enabled: false
+  paste_delay_ms: 600
+
+update:
+  github_repo: xihaluandun/ai-relay-hub

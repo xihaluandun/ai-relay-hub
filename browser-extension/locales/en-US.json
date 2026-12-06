@@ -1,0 +1,16 @@
+{
+  "title": "AI Relay Hub extension",
+  "language": "Language",
+  "auto": "System default",
+  "url": "Local Hub address",
+  "token": "Extension credential",
+  "save": "Save and connect",
+  "disconnected": "Disconnected",
+  "connecting": "Connecting",
+  "invalid": "Only local HTTP addresses are allowed",
+  "请填写扩展凭据": "Enter the extension credential",
+  "已连接": "Connected",
+  "连接已被另一扩展实例接替，请手动重新连接": "Another extension instance took over; reconnect manually",
+  "重连中": "Reconnecting",
+  "连接失败": "Connection failed"
+}

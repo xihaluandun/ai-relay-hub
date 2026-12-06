@@ -1,0 +1,405 @@
+/* ==========================================================================
+   AI-Relay-Hub M4C Official Art Director UI Blueprint (Drop-In CSS)
+   Strict rule for Codex: Keep exact hierarchy, proportions, folder-tab ears,
+   tree lines, compact L3 rows, and 4-view file picker layout.
+   ========================================================================== */
+
+:root {
+  --bg-void: #070b14;
+  --bg-surface: #0e1525;
+  --bg-card: rgba(15, 23, 42, 0.82);
+  --bg-card-elevated: rgba(20, 31, 56, 0.92);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --accent-cyan: #22d3ee;
+  --accent-indigo: #818cf8;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+}
+
+/* ---------- L1: Large 3D Sci-Fi Folder Tab Card (BIGGEST) ---------- */
+.folder-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.folder-card {
+  --folder-accent: var(--accent-cyan);
+  --folder-glow: rgba(34, 211, 238, 0.24);
+  position: relative;
+  margin-top: 12px; /* room for physical folder tab ear */
+  border-radius: 0 16px 16px 16px;
+  background: linear-gradient(160deg, rgba(20, 32, 56, 0.92), rgba(11, 17, 32, 0.94));
+  border: 1px solid color-mix(in srgb, var(--folder-accent) 34%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Physical Top-Left Folder Tab Ear */
+.folder-card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -1px;
+  width: 96px;
+  height: 12px;
+  border-radius: 10px 14px 0 0;
+  background: linear-gradient(90deg, var(--folder-accent), color-mix(in srgb, var(--folder-accent) 65%, #0e1525));
+  opacity: 0.92;
+  box-shadow: 0 -2px 12px var(--folder-glow);
+}
+
+.folder-card[data-theme="indigo"] {
+  --folder-accent: var(--accent-indigo);
+  --folder-glow: rgba(129, 140, 248, 0.28);
+}
+
+.folder-card[data-theme="emerald"] {
+  --folder-accent: var(--accent-emerald);
+  --folder-glow: rgba(16, 185, 129, 0.24);
+}
+
+.folder-card[data-theme="slate"] {
+  --folder-accent: #94a3b8;
+  --folder-glow: rgba(148, 163, 184, 0.16);
+}
+
+.folder-card.is-unread {
+  border-color: var(--folder-accent);
+  animation: folderPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes folderPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--folder-glow), 0 8px 24px rgba(0, 0, 0, 0.35); }
+  50% { box-shadow: 0 0 18px 2px var(--folder-glow), 0 8px 24px rgba(0, 0, 0, 0.35); }
+}
+
+.folder-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.folder-header-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.folder-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--folder-accent);
+  filter: drop-shadow(0 0 6px var(--folder-glow));
+}
+
+.folder-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-count-badge {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--folder-accent) 20%, rgba(15, 23, 42, 0.8));
+  border: 1px solid color-mix(in srgb, var(--folder-accent) 45%, transparent);
+}
+
+/* ---------- L2: Medium Sub-group + Glowing Tree Guide Line ---------- */
+.folder-body {
+  padding: 2px 14px 14px 20px;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.tree-group {
+  position: relative;
+  padding-left: 18px;
+  margin-top: 10px;
+}
+
+/* Vertical glowing tree guide line */
+.tree-group::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 8px;
+  width: 1.5px;
+  background: linear-gradient(180deg, var(--folder-accent), rgba(148, 163, 184, 0.18));
+  opacity: 0.65;
+}
+
+.tree-subgroup-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+/* Curved horizontal branch tick */
+.tree-subgroup-header::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--folder-accent);
+  opacity: 0.6;
+}
+
+/* ---------- L3: Compact Sleek Chat Row (SMALLEST & CRISP) ---------- */
+.chat-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  padding-left: 8px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid transparent;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.chat-row:hover {
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.chat-row.is-active {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.16);
+  color: #ffffff;
+}
+
+.chat-row-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-row-hash {
+  color: var(--folder-accent);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.chat-source-pill {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+/* ---------- Multi-View File Picker (Sticky Header + 4 Views + Sticky Footer) ---------- */
+.fp-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 92dvh;
+  background: var(--bg-void);
+  color: var(--text-primary);
+}
+
+.fp-header {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 12px 14px 10px;
+  background: rgba(11, 17, 32, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fp-view-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+
+.fp-view-btn {
+  width: 34px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.fp-view-btn.is-active {
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--accent-cyan);
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45);
+}
+
+.fp-scroll-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+/* View 1: Large Grid (2 cols) */
+.fp-items.view-large-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* View 2: Small Grid (3 cols) */
+.fp-items.view-small-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* View 3: Masonry (2 cols staggered aspect ratio) */
+.fp-items.view-masonry {
+  column-count: 2;
+  column-gap: 10px;
+}
+
+.fp-items.view-masonry .fp-item-card {
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+
+/* View 4: Detailed List */
+.fp-items.view-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fp-item-card {
+  position: relative;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fp-item-card.is-selected {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
+}
+
+.fp-check-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent-cyan);
+  color: #070b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+}
+
+.fp-footer {
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fp-mount-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  color: #070b14;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+}

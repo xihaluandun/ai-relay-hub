@@ -1,0 +1,9 @@
+#picker {padding:0;width:min(100%,650px);height:92dvh;max-height:92dvh;overflow:hidden}
+#picker .fp-sheet {height:100%} #picker .fp-scroll-body {min-height:0} #picker .fp-header input {width:100%}
+#picker .fp-toolbar-row {min-width:0} #picker #fpTypeFilters {flex:1;min-width:0} #picker .fp-view-switcher {flex:none} #picker #fpBreadcrumbs {flex:1;min-width:0}
+.fp-item-card {display:flex;flex-direction:column;text-align:left;padding:0;color:var(--text-primary);min-width:0}
+.fp-item-card img {display:block;width:100%;height:auto;object-fit:contain;background:#111827}.view-large-grid .fp-item-card img,.view-small-grid .fp-item-card img {aspect-ratio:1;object-fit:cover}
+.fp-item-label {display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px;width:100%}.fp-item-label strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.fp-item-label small {font-size:10px;color:var(--text-secondary)}
+.fp-file-icon {display:grid;place-items:center;min-height:70px;width:100%;font-size:30px}.view-list .fp-item-card {flex-direction:row;align-items:center;min-height:55px}.view-list .fp-item-card img,.view-list .fp-file-icon {width:45px;height:45px;min-height:45px;object-fit:cover;font-size:23px;flex:none}.view-list .fp-item-label {padding-right:36px}
+.tree-subgroup-header {border-radius:6px;background:rgba(148,163,184,.05)}.folder-body [hidden],.chat-row-list[hidden] {display:none}
+.fp-items .fp-item-card {width:100%}
