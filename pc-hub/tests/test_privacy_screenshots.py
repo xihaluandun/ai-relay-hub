@@ -18,11 +18,12 @@ def test_screenshot_scan_rejects_metadata_and_corruption(tmp_path):
     image = screenshots / 'fixture.png'
     Image.new('RGB', (2, 2)).save(image)
 
-    def scan():
-        env = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
+    def scan(encoding='utf-8'):
+        env = {**os.environ, 'PYTHONIOENCODING': encoding}
         return subprocess.run([sys.executable, str(scripts / 'check_privacy.py')], cwd=tmp_path, env=env, capture_output=True)
 
     assert scan().returncode == 0
+    assert scan('cp1252').returncode == 0
     metadata = PngImagePlugin.PngInfo()
     metadata.add_text('comment', 'fixture')
     Image.new('RGB', (2, 2)).save(image, pnginfo=metadata)

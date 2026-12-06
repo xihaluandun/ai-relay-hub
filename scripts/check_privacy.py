@@ -1,5 +1,7 @@
 import ipaddress, re, subprocess, sys
 from pathlib import Path
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
 root = Path(__file__).resolve().parents[1]
 result = subprocess.run(['git','ls-files','--cached','--others','--exclude-standard','-z'], cwd=root, capture_output=True, check=True)
 paths = set(result.stdout.decode('utf-8').split('\0')) - {''}
