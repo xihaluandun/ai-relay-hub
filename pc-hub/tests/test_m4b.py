@@ -28,6 +28,15 @@ def test_workflow_yaml_structure():
     assert 'gh release view' in publish and 'gh release upload' in publish and '--clobber' in publish
 
 
+def test_android_launch_background_uses_drawable_resources():
+    import xml.etree.ElementTree as ET
+    root=Path(__file__).resolve().parents[2]/'android-app/android/app/src/main/res'
+    drawable='{http://schemas.android.com/apk/res/android}drawable'
+    for directory in ('drawable','drawable-v21'):
+        tree=ET.parse(root/directory/'launch_background.xml')
+        assert all(not item.get(drawable,'').startswith('#') for item in tree.getroot().iter())
+
+
 def test_extension_mirror_uses_latest_files(tmp_path):
     from core.extension_sync import sync_extension
     source=tmp_path/'browser-extension';source.mkdir();(source/'manifest.json').write_text('{"version":"0.5.0"}',encoding='utf-8');(source/'background.js').write_text('new',encoding='utf-8')
