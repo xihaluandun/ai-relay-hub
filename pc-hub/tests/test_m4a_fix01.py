@@ -15,7 +15,12 @@ def test_slow_history_returns_without_blocking(setup,monkeypatch):
     finally:gate.set()
 
 def test_existing_desktop_focus(monkeypatch):
-    import desktop_app
+    import desktop_app, builtins
+    original_import=builtins.__import__
+    def no_gui_import(name,*args,**kwargs):
+        if name in ('webview','pystray'):raise AssertionError('existing instance must not import GUI')
+        return original_import(name,*args,**kwargs)
+    monkeypatch.setattr(builtins,'__import__',no_gui_import)
     monkeypatch.setattr(desktop_app,'load',lambda:{})
     monkeypatch.setattr(desktop_app,'healthy',lambda p:True)
     monkeypatch.setattr(desktop_app,'focus_existing',lambda:True)

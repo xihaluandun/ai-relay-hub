@@ -162,6 +162,8 @@ async def lifespan(app):
     task=asyncio.create_task(cleanup())
     yield
     task.cancel()
+    try: await task
+    except asyncio.CancelledError: pass
     if notification_task:
         notification_task.cancel()
         try: await notification_task

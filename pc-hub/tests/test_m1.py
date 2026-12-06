@@ -13,7 +13,7 @@ from core.files import Files
 def setup(tmp_path, monkeypatch):
     auth=Auth(tmp_path); files=Files(tmp_path, {'allowed_roots':[str(tmp_path)]})
     monkeypatch.setattr(main,'settings_path',tmp_path/'config.yaml');monkeypatch.setattr(main,'storage_path',tmp_path/'data'/'relay_hub.db');monkeypatch.setattr(main,'config',{'port':8765,'mdns':False})
-    monkeypatch.setattr(main,'auth',auth); monkeypatch.setattr(main,'files',files); monkeypatch.setattr(main,'advertise',lambda c:None);monkeypatch.setattr(main,'sync_extension',lambda root:None)
+    monkeypatch.setattr(main,'auth',auth); monkeypatch.setattr(main,'files',files); monkeypatch.setattr(main,'advertise',lambda c:None);monkeypatch.setattr(main,'addresses',lambda:[]);monkeypatch.setattr(main,'sync_extension',lambda root:None)
     main.manager.connections.clear(); main.manager.approvals.clear()
     with TestClient(main.app, client=('127.0.0.1',1234)) as client: yield client, auth, files, tmp_path
 

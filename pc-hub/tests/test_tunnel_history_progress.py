@@ -1,4 +1,4 @@
-import hashlib,io,json,sys,threading,time
+import hashlib,io,json,sys,threading,time,os,types
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from test_m1 import setup
@@ -8,6 +8,7 @@ from adapters.local_history import synchronize
 
 def test_official_download_verified_and_started(tmp_path,monkeypatch):
     import core.tunnel as mod
+    monkeypatch.setattr(mod,'os',types.SimpleNamespace(name='nt',environ=os.environ,replace=os.replace))
     payload=b'MZ'+b'fixture-executable';checksum=hashlib.sha256(payload).hexdigest();started=threading.Event();release=threading.Event()
     class Resp(io.BytesIO):
         def __init__(self,data,url):super().__init__(data);self.url=url
@@ -35,6 +36,7 @@ def test_official_download_verified_and_started(tmp_path,monkeypatch):
 
 def test_download_rejects_checksum_and_offers_link(tmp_path,monkeypatch):
     import core.tunnel as mod
+    monkeypatch.setattr(mod,'os',types.SimpleNamespace(name='nt',environ=os.environ,replace=os.replace))
     class Resp(io.BytesIO):
         def __init__(self,data,url):super().__init__(data);self.url=url
         def geturl(self):return self.url

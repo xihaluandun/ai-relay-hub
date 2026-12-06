@@ -34,6 +34,8 @@ def port_busy(port):
 
 def main():
     log('desktop_launch')
+    config=with_defaults(load());port=int(config.get('port',8765))
+    if healthy(port) and focus_existing():log('existing_focused');return 0
     try:
         import webview,pystray
         from PIL import Image,ImageDraw
@@ -43,7 +45,7 @@ def main():
         name=exc.name if exc.name in ('webview','pystray','PIL','uvicorn','fastapi') else '桌面依赖'
         ctypes.windll.user32.MessageBoxW(0,native_text('缺少 '+name+'，请安装桌面界面依赖。','Missing '+name+'. Install the desktop dependencies.'),'灵枢台（AI Relay Hub）',0x10)
         return 1
-    config=with_defaults(load());port=int(config.get('port',8765));server=uvicorn.Server(uvicorn.Config('main:app',host='0.0.0.0',port=port,log_level='warning',access_log=False))
+    server=uvicorn.Server(uvicorn.Config('main:app',host='0.0.0.0',port=port,log_level='warning',access_log=False))
     reused=healthy(port);thread=None
     if reused and focus_existing():log('existing_focused');return 0
     if not reused and port_busy(port):

@@ -14,12 +14,18 @@ def addresses():
     return result
 
 def advertise(config):
+    if not config.get('mdns', True): return None
     candidates = [a for a in addresses() if a['kind'] == 'lan' and (not config.get('interface') or config['interface'] in (a['address'], a['interface']))]
-    if not config.get('mdns', True) or not candidates: return None
+    if not candidates: return None
+    z = None
     try:
         ips = [a['address'] for a in candidates]
         z = Zeroconf(interfaces=ips)
         info = ServiceInfo('_airelayhub._tcp.local.', 'AI-Relay-Hub._airelayhub._tcp.local.', addresses=[socket.inet_aton(i) for i in ips], port=int(config.get('port', 8765)))
         z.register_service(info)
         return z, info
-    except Exception: return None
+    except Exception:
+        if z:
+            try: z.close()
+            except Exception: pass
+        return None

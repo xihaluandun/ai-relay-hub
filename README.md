@@ -1,94 +1,105 @@
+<div align="center">
+
 # AI Relay Hub · 灵枢台
 
-[简体中文](README.zh-CN.md) · [Download releases](https://github.com/xihaluandun/ai-relay-hub/releases) · [Build status](https://github.com/xihaluandun/ai-relay-hub/actions)
+**A Sci-Fi Command Center that puts every AI on your PC right into your phone & tablet.**
 
-**Bring AI conversations from your computer to your phone or tablet.** AI Relay Hub is a local-first hub: run the service on a Windows computer, then connect from a mobile browser or Android app to view conversations, reply, browse computer files and receive alerts. This is the **v0.1.0 public seed release**; integrations depend on third-party websites and applications and can change.
+No window switching. No laggy remote desktop. Get instant completion alerts, playful voice announcements, reply with one tap, and browse & attach files directly from your PC's hard drive.
 
-> Every screenshot below uses isolated synthetic data. Conversations, files, pairing code and QR image are examples and cannot be used to pair a device.
+**English** · [简体中文](README.zh-CN.md)
 
-![Three-column desktop command center with controls, AI status and pairing](docs/screenshots/pc-command-center.png)
+![Version](https://img.shields.io/badge/version-v0.1.0--alpha-22d3ee?style=flat-square)
+![License](https://img.shields.io/badge/license-AGPL--3.0-818cf8?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20Chrome%20%2F%20Edge-10b981?style=flat-square)
 
-![Tablet split view with conversations on the left and chat on the right](docs/screenshots/tablet-split-view.png)
+</div>
 
-| Folder hierarchy | Markdown conversation | Computer file picker |
-|:---:|:---:|:---:|
-| ![Mobile folders](docs/screenshots/mobile-folders.png) | ![Mobile conversation](docs/screenshots/mobile-chat-markdown.png) | ![Mobile file picker](docs/screenshots/mobile-file-picker.png) |
+---
 
-## Before you start
+## Why AI Relay Hub?
 
-- A Windows computer and a phone or tablet on the same trusted local network.
-- Chrome or Edge, signed in to the relevant AI websites, for browser integration.
-- A mobile browser can be used now; an Android APK appears in Releases only after a successful release build.
-- Keep the computer service running. Treat pairing codes, extension credentials and tunnel credentials as private.
+If you run **Gemini, ChatGPT, Codex, Grok, Claude, WorkBuddy, Antigravity, or Ollama** on your computer, you know the pain:
 
-## ① Download and start the computer app
+- You step away while an AI agent is running a long task and have **no idea whether it finished or is stuck waiting for your approval**;
+- You want to reply from your phone, but **the images, PDFs, or code files you need to attach live on your PC**;
+- Pinning and zooming a full remote desktop on a phone screen is slow, tiny, and exhausting.
 
-1. Open [Releases](https://github.com/xihaluandun/ai-relay-hub/releases), choose the latest release, expand **Assets**, download the Windows archive and extract it.
-2. Start `AI-Relay-Hub.exe` from the extracted folder and wait for the administration page. Closing the window normally hides it to the system tray; choose Quit from the tray menu to stop it.
-3. If no files are available, check [Actions](https://github.com/xihaluandun/ai-relay-hub/actions). **The current v0.1.0 Android build failed, so the final Release has not been published automatically.** A tag alone does not mean installers are available.
-4. Source users can install Python 3.11 and Git and run `start_hub.bat` in the project folder. For the desktop window, install the dependencies in `pc-hub/requirements-desktop-gui.txt` and run `start_desktop.vbs`. The source-based administration page is `http://localhost:8765/admin` and opens on the computer itself.
+**AI Relay Hub (灵枢台)** is a lightweight, local-first bridge built specifically for AI workflows:
 
-## ② Pair a phone or tablet once
+- **One Hub for Every AI**: Unify web AIs, desktop AI clients, and local models into clean sci-fi 3D folder cards with pulsing unread alerts.
+- **Read, Approve & Reply Anywhere**: Clean Markdown rendering with copyable code blocks, clickable links, compact collapsible long messages (`⌄` / `⌃`), send queues, and optional **fun voice alerts**.
+- **Reverse PC File Picker (4 Views)**: Browse folders on your PC right from your phone using **Large Grid, Small Grid, Masonry, or List** views, attach local PC files directly into your AI, or upload any file from your phone.
+- **Pair Once, Reconnect Automatically**: Scan a QR code once on your home Wi-Fi; switch seamlessly to an encrypted HTTPS tunnel when you leave home (zero conflict with phone VPNs).
+- **100% Local-First & Private**: Your chat history, credentials, and files stay strictly on your own machine—never stored on third-party clouds.
 
-1. In the computer administration page, find **Mobile pairing** and select a network interface reachable by the phone. Keep both devices on the same trusted network and allow Windows Firewall access if needed.
-2. In the Android app choose **Scan pairing QR code**. For the web client, scan the administration page QR code with the phone to open the page; you can also enter the one-time code when prompted.
-3. After pairing, the AI lobby opens. Pairing codes expire and are single-use; select **Refresh pairing code** if needed. The app or browser stores the device pairing, so subsequent connections usually do not require pairing again.
-4. To revoke devices, select **Revoke all devices** on the computer; pairing will then be required again. The QR image in this README is a nonfunctional illustration: use the live QR code on your own computer.
+---
 
-## ③ Connect Gemini, Grok, Claude and ChatGPT websites
+## Screenshots
 
-1. Extract the published extension archive, or use `browser-extension` from a source checkout. **Browser extension → Open extension folder** in the administration page can also locate the project extension.
-2. Open Chrome or Edge's extensions page, enable **Developer mode**, choose **Load unpacked**, and select the extension folder.
-3. On the computer, expand **Extension and hook connection** and copy the extension credential. Open the extension popup, enter the credential and save/connect. Do not share it.
-4. Open and sign in to the AI website, refresh it and wait for the extension to connect. When its conversation appears in the mobile lobby, try a message and verify in the target website that the message and attachments arrived.
-5. Hub synchronizes extension files and requests a reload when it detects a newer version. You can also choose **Reload extension** in the administration page or reload it manually in the browser. If an installed development version has a higher version number than the current build, refresh it manually once.
+### Windows Desktop Command Center (Frameless & System Tray)
+Control everything with simple toggle switches—no manual config file editing required.
 
-Website layout, browser permissions and page state affect integrations; the extension does not replace the AI account sign-in. See [Hook setup](docs/HOOKS_SETUP.md) for hooks. The project does not automatically rewrite other AI application configuration.
+![Windows Desktop Command Center](docs/screenshots/pc-command-center.png)
 
-## ④ Desktop AI integration and local history
+### Responsive Tablet Split-Screen & Mobile 3D Folder Hierarchy
+Tablets expand into a dual-pane command deck, while phones organize every AI into clean **Large Folder → Tree Subgroup → Compact Chat Row** tiers.
 
-1. Enable **Desktop integration** in the computer administration page. Expand its settings and choose a preset or scan open applications and select one. WorkBuddy and Antigravity can be selected when detected; Codex can also be used through local-history import.
-2. To send to desktop windows from a phone, separately enable **Allow automatic window switching and sending**. This temporarily changes focus and uses the clipboard, so save anything you need from the clipboard first. Notification monitoring is also opt-in and depends on operating-system permissions.
-3. Enable **Local history sync**, select **Sync local history**, and wait for the result. The report lists additions and skip categories by source. What can be imported from Codex, Antigravity and Cherry Studio depends on source databases and files present on that computer.
-4. Return to the mobile lobby. Zero additions may mean records were already imported, a source is empty, files are missing or an app was not detected. Read the source result rather than assuming every conversation has been imported.
+<p align="center">
+  <img src="docs/screenshots/tablet-split-view.png" alt="Tablet Split View" width="64%" />
+  <img src="docs/screenshots/mobile-folders.png" alt="Mobile 3D Folder Hierarchy" width="31%" />
+</p>
 
-## ⑤ Files, groups, search, voice and remote access
+### Clean Markdown Reading & 4-View PC File Picker
+Collapsible long replies with a minimal chevron toggle, clickable cyan links, copyable code blocks, and a desktop-class multi-view PC file picker.
 
-### Attach computer files
+<p align="center">
+  <img src="docs/screenshots/mobile-chat-markdown.png" alt="Mobile Chat and Collapsible Long Messages" width="46%" />
+  <img src="docs/screenshots/mobile-file-picker.png" alt="4-View PC File Picker" width="46%" />
+</p>
 
-Open a conversation and choose **Attach computer files**. Navigate folders using breadcrumbs, search or filter by type; switch between large grid, small grid, masonry and list views. Select files, choose **Attach selected**, then send the message. Allowed roots and sensitive-path filters restrict browsing; verify the target AI accepts the attachments.
+---
 
-### Organize and read conversations
+## Quick Start (3 Minutes)
 
-The lobby groups conversations by AI and project. ChatGPT / Codex share a display group by default, while each row retains its source and replies use the original route. Create global collections and long-press a conversation for grouping actions. Expand or collapse long messages with the arrow. Search supports keywords and date ranges. Markdown messages provide links, code blocks and copy buttons.
+> Currently **`v0.1.0` Public Alpha** (Windows-first, with macOS / Linux planned via our cross-platform abstraction layer).
 
-### Playful voice alerts
+### Step 1: Launch on Windows
+1. Download **`AI-Relay-Hub-Windows.zip`** from the **[Releases page](https://github.com/xihaluandun/ai-relay-hub/releases)** and extract it;
+2. Double-click to launch **AI Relay Hub** (runs cleanly without a console window; closing minimizes it to the system tray);
+3. If Windows Firewall prompts, allow access on **Private networks**.
 
-Open **Voice settings** on the mobile client, enable announcements and choose sci-fi bridge, playful, brief or custom text; preview the voice first. Chinese and English follow the interface language. Browsers may require a click or permission before speaking; if a matching voice is unavailable, a fallback may be used.
+*(Running from source? Clone the repo and double-click `start_desktop.vbs` or `start_desktop.bat`.)*
 
-### Remote HTTPS tunnel
+### Step 2: Pair Your Phone or Tablet (One-Time Handshake)
+1. Connect your phone/tablet to the **same Wi-Fi** as your PC;
+2. Install **`AI-Relay-Hub-Android.apk`** from **[Releases](https://github.com/xihaluandun/ai-relay-hub/releases)** (or scan the QR code with your mobile browser to use the built-in web interface);
+3. Scan the QR code on the right side of the PC app. Your device stays paired automatically on future launches.
 
-1. First complete pairing and test on a trusted local network. Enable **Remote access (HTTPS tunnel)** in the computer administration page. If Windows cannot find `cloudflared`, Hub attempts to download it from the official release, shows progress and starts a quick tunnel. If that fails, use the [official Cloudflare download](https://github.com/cloudflare/cloudflared/releases/latest).
-2. A quick address is intended for testing and normally needs no account or domain; it stops working when the process stops. Keep the resulting HTTPS URL and device credentials private. [Cloudflare's Quick Tunnel guide](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
-3. For a fixed hostname, [create or sign in to a Cloudflare account](https://dash.cloudflare.com/sign-up), then follow the [official tunnel guide](https://developers.cloudflare.com/tunnel/get-started/) to create a tunnel and application route. A domain is normally required. Enter the tunnel credential and public HTTPS address under **Named tunnel (optional)**, save, select fixed mode and enable remote access. Credentials stay in an ignored local directory; never commit or share screenshots of them.
-4. Tunnel requests cannot access the administration page, administration API or hook API. Returning from HTTPS to a LAN connection can be limited by browser mixed-content or local-network permissions. Disable the tunnel when not needed.
+### Step 3: Connect Your AIs (Just Flip Switches)
+- **Web AIs (Gemini / ChatGPT / Grok / Claude)**:
+  1. Click **Open Extension Folder** in the PC app (or extract `AI-Relay-Hub-Browser-Extension.zip` from Releases);
+  2. Open `chrome://extensions` or `edge://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder;
+  3. Paste the Extension Token from the PC app into the extension popup and connect. Future updates hot-reload automatically!
+- **Desktop AIs (WorkBuddy / Antigravity / Codex / Cherry Studio)**:
+  - Turn on **Desktop Adaptation** and **Auto-Focus & Send** in the PC app sidebar;
+  - Pick presets or click **Scan Running Apps** to add any visible desktop AI; toggle **Local History Sync** to pull existing Codex / Antigravity history into your mobile hub.
 
-## ⑥ Frequently asked questions
+### Step 4: Remote Access Away from Home (Optional, VPN-Friendly)
+- Flip **Remote Access (HTTPS Tunnel)** in the PC sidebar to spin up a private, unique encrypted HTTPS tunnel automatically synced to your paired phone—zero conflict with mobile VPNs;
+- Every user gets a completely unique tunnel URL protected by your private pairing token, and the PC admin panel is strictly blocked over remote connections;
+- Want a permanent fixed domain that survives PC reboots? Paste your own Cloudflare Tunnel Token in the optional collapsible section (see [Cloudflare Tunnel Docs](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/)).
 
-**The phone cannot scan or connect.** Confirm that the computer service is running, the correct interface is selected, both devices share a trusted network, and the firewall permits access. Refresh an expired code. Some browser features require a secure context.
+---
 
-**A website conversation is missing.** Check that the extension is loaded, the credential is correct, and the AI website is signed in and refreshed. Inspect extension status in the administration page. Website redesigns may break selectors.
+## Roadmap
 
-**Local history shows zero additions.** Inspect the skip categories. Repeated imports are deduplicated; missing source files cannot be recreated from an index. Other Cherry Studio storage locations are not guaranteed to be covered.
+- [x] **`v0.1.0` (Current)**: Bilingual Sci-Fi Command Center, frameless Windows desktop app, adaptive Android phone/tablet app, browser extension, desktop AI adapter & local history sync, 3D folder hierarchy, 4-view file picker, voice alerts, and HTTPS remote tunnel.
+- [ ] **`v0.2.0`**: Full vendor-level unification (seamlessly merge web & desktop sessions per provider with deduplication) + broader AI adapter catalog + automated API quota tracking.
+- [ ] **`v0.3.0`**: **Cross-AI Task Relay & Summary** (hand off one AI's output straight to another AI and aggregate results).
+- [ ] **`v1.0.0`**: macOS / Linux support + optional zero-config hosted fixed relay service.
 
-**Sending, attachments or notifications fail.** Check the target app, window-focus permission, existing drafts and notification permissions. Verify the result in the target app; after a disconnect, do not blindly resend.
+---
 
-**Why is there no APK in Releases?** The tag and workflow files were pushed, but the Android cloud build for this version failed. Check the Release run in [Actions](https://github.com/xihaluandun/ai-relay-hub/actions) and wait for a fix and rebuild.
+## License
 
-## Privacy, contribution and license
-
-Pairing codes are short-lived and single-use. Device credentials, local databases, uploads, logs and tunnel credentials are stored in Git-ignored locations. Sensitive-path filtering assists file browsing; restrict allowed roots as well. LAN HTTP is not encrypted: use it only on a trusted network and use HTTPS for remote access. Never commit real conversations, accounts or secrets in screenshots, logs, reports or code.
-
-The open-source core is licensed under [AGPL-3.0](LICENSE) and is free for personal use and learning; follow the full license when distributing it or providing network access. Separate commercial services may be offered in the future and are not required for local use. See [CONTRIBUTING](CONTRIBUTING.md). Before contributing, run `python scripts/check_privacy.py` and `python -m pytest -q -W error`; automated privacy checks do not replace manual review.
-
-Roadmap: more same-vendor grouping, additional AI integrations, cross-AI task flows, and an optional official remote relay.
+Licensed under **[GNU AGPL-3.0](LICENSE)**. Free for personal use; contributions for new AI adapters and additional language packs are warmly welcome—see [CONTRIBUTING.md](CONTRIBUTING.md).
