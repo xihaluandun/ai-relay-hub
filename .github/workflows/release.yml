@@ -78,4 +78,8 @@ jobs:
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           if [[ ! "$RELEASE_TAG" =~ ^v[0-9][A-Za-z0-9._-]*$ ]]; then echo 'Invalid release tag'; exit 1; fi
-          gh release create "$RELEASE_TAG" artifacts/AI-Relay-Hub-Windows.zip artifacts/AI-Relay-Hub-Android.apk artifacts/AI-Relay-Hub-Browser-Extension.zip --title "$RELEASE_TAG" --generate-notes
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" artifacts/AI-Relay-Hub-Windows.zip artifacts/AI-Relay-Hub-Android.apk artifacts/AI-Relay-Hub-Browser-Extension.zip --clobber
+          else
+            gh release create "$RELEASE_TAG" artifacts/AI-Relay-Hub-Windows.zip artifacts/AI-Relay-Hub-Android.apk artifacts/AI-Relay-Hub-Browser-Extension.zip --title "$RELEASE_TAG" --generate-notes
+          fi

@@ -24,6 +24,8 @@ def test_workflow_yaml_structure():
         assert data['name'] and data['on'] is not None and data['jobs']
     release=yaml.load((root/'.github'/'workflows'/'release.yml').read_text(encoding='utf-8-sig'),Loader=yaml.BaseLoader)
     assert {'windows','android','publish'}<=set(release['jobs'])
+    publish=release['jobs']['publish']['steps'][-1]['run']
+    assert 'gh release view' in publish and 'gh release upload' in publish and '--clobber' in publish
 
 
 def test_extension_mirror_uses_latest_files(tmp_path):
