@@ -112,6 +112,9 @@ def test_winrt_listener_polls_only_new_whitelisted_toasts(monkeypatch):
     service=FakeListener()
     mgmt=types.ModuleType('winrt.windows.ui.notifications.management');mgmt.UserNotificationListener=types.SimpleNamespace(current=service);mgmt.UserNotificationListenerAccessStatus=types.SimpleNamespace(ALLOWED=1)
     notif=types.ModuleType('winrt.windows.ui.notifications');notif.NotificationKinds=types.SimpleNamespace(TOAST=1);notif.KnownNotificationBindings=types.SimpleNamespace(toast_generic='generic')
+    winrt=types.ModuleType('winrt');windows=types.ModuleType('winrt.windows');ui=types.ModuleType('winrt.windows.ui');appmodel=types.ModuleType('winrt.windows.applicationmodel')
+    winrt.windows=windows;windows.ui=ui;windows.applicationmodel=appmodel;ui.notifications=notif;notif.management=mgmt
+    for name,module in [('winrt',winrt),('winrt.windows',windows),('winrt.windows.ui',ui),('winrt.windows.applicationmodel',appmodel)]:monkeypatch.setitem(sys.modules,name,module)
     monkeypatch.setitem(sys.modules,'winrt.windows.ui.notifications.management',mgmt);monkeypatch.setitem(sys.modules,'winrt.windows.ui.notifications',notif)
     waits=[0]
     async def tick(seconds):
