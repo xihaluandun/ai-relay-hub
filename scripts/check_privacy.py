@@ -9,6 +9,16 @@ issues = []
 for name in sorted(paths):
     path=root/name
     if not path.is_file(): continue
+    if path.parent == root/'docs'/'screenshots' and path.suffix.lower() == '.png':
+        try:
+            from PIL import Image
+            with Image.open(path) as image:
+                if image.format != 'PNG' or image.info:
+                    raise ValueError('unexpected image metadata')
+                image.verify()
+        except (OSError, ValueError, SyntaxError, RuntimeError):
+            issues.append((name, '截图格式无效或包含元数据'))
+        continue
     try: content=path.read_text(encoding='utf-8-sig')
     except (UnicodeError, OSError):
         issues.append((name, '无法扫描的非文本文件')); continue
